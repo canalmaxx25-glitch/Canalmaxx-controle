@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Controle de Clientes - CanalMaxx (demo)</title>
+  <title>Controle de Clientes - CanalMaxx (dashboard)</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
-    <h1>Controle de Clientes - CanalMaxx (demo)</h1>
+  <header class="topbar">
+    <h1>Controle de Clientes - CanalMaxx</h1>
     <div class="controls">
       <input id="fileInput" type="file" accept=".csv" />
       <button id="btnNew">Novo Cliente</button>
@@ -18,17 +18,69 @@
     </div>
   </header>
 
-  <main>
-    <section id="summary" class="card"></section>
-    <section class="card">
-      <table id="clientsTable">
-        <thead>
-          <tr>
-            <th>Nome</th><th>Celular</th><th>Plano</th><th>Valor</th><th>Venc.</th><th>Ativo</th><th>Ações</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
+  <main class="layout">
+    <aside class="left-panel">
+      <div class="logo-box">
+        <svg viewBox="0 0 500 500" class="logo-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CanalMax logo">
+          <rect width="100%" height="100%" fill="#ffffff" />
+          <circle cx="250" cy="250" r="200" fill="#303236" />
+          <text x="250" y="240" font-size="64" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">CanalMax</text>
+          <text x="250" y="315" font-size="48" text-anchor="middle" fill="#ff6a00" font-family="Arial, Helvetica, sans-serif">+500 canais</text>
+        </svg>
+      </div>
+    </aside>
+
+    <section class="right-panel">
+      <div class="summary-top">
+        <div class="panel small green">
+          <div class="label">Nome Painel</div>
+          <div class="value" id="panelCount1">0</div>
+        </div>
+        <div class="panel small gray">
+          <div class="label">Nome Painel</div>
+          <div class="value" id="panelCount2">0</div>
+        </div>
+        <div class="panel small blue">
+          <div class="label">Five</div>
+          <div class="value" id="panelCount3">2</div>
+        </div>
+        <div class="panel medium orange">
+          <div class="big">R$ <span id="faturamento">0.00</span></div>
+          <div class="small">FATURAMENTO</div>
+        </div>
+        <div class="panel small brown">
+          <div class="big">R$ <span id="lucro">0.00</span></div>
+          <div class="small">LUCRO</div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="box dark">
+          <table class="rates">
+            <tr><td>Mensal</td><td>R$ <span id="mensal">0.00</span></td></tr>
+            <tr><td>Trimestral</td><td>R$ <span id="trimestral">0.00</span></td></tr>
+            <tr><td>Semestral</td><td>R$ <span id="semestral">0.00</span></td></tr>
+          </table>
+        </div>
+
+        <div class="box calc yellow">
+          <h3>CÁLCULO DIFERENÇA DIAS</h3>
+          <div class="calc-row"><span>Hoje</span><span id="hoje">-</span></div>
+          <div class="calc-row"><span>Vencimento</span><span id="vencimento">-</span></div>
+          <div class="calc-row"><span>Diferença</span><span id="diff">-</span></div>
+          <div class="calc-row bold"><span>Total</span><span id="calcTotal">R$ 0.00</span></div>
+        </div>
+
+        <div class="box dark small-boxes">
+          <table id="clientsTable">
+            <thead>
+              <tr><th>Nome</th><th>Celular</th><th>Plano</th><th>Valor</th><th>Venc.</th><th>Ativo</th><th>Ações</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
     </section>
   </main>
 
